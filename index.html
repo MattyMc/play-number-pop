@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c91fc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Oliver’s Games">
+  <title>Number Pop! · Oliver’s Games</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/pilot-180.png">
+  <link rel="icon" href="./icons/pilot-192.png">
+  <link rel="preload" href="./art/sky.webp" as="image">
+  <script type="module" crossorigin src="./assets/index-CCULoSYh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DjAxfIPE.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="volume" viewBox="0 0 64 64">
+      <path d="M3 25q0-5 5-5h9L30 9q6-5 6 3v40q0 8-6 3L17 44H8q-5 0-5-5Z"/>
+      <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+        <path d="M45 20q9 12 0 24m8-30q15 18 0 36" class="waves"/>
+      </g>
+    </symbol>
+    <symbol id="muted" viewBox="0 0 64 64">
+      <path d="M3 25q0-5 5-5h9L30 9q6-5 6 3v40q0 8-6 3L17 44H8q-5 0-5-5Z"/>
+      <path d="m45 25 14 14m0-14L45 39" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6"/>
+    </symbol>
+    <symbol id="gear" viewBox="0 0 64 64">
+      <path fill-rule="evenodd" d="M27 2q5-1 10 0l2 6 5 2 6-3q5 3 8 8l-3 6 2 5 6 2v9l-6 2-2 5 3 6q-3 5-8 8l-6-3-5 2-2 6H27l-2-6-5-2-6 3q-5-3-8-8l3-6-2-5-6-2v-9l6-2 2-5-3-6q3-5 8-8l6 3 5-2ZM21 32a11 11 0 1 0 22 0 11 11 0 1 0-22 0"/>
+    </symbol>
+    <symbol id="house" viewBox="0 0 64 64">
+      <path d="M4 28 28 6q4-4 8 0l24 22q6 7-4 8h-3v18q0 5-5 5h-9V44q0-4-4-4h-6q-4 0-4 4v15h-9q-5 0-5-5V36H8q-10-1-4-8Z"/>
+    </symbol>
+    <symbol id="triangle" viewBox="0 0 64 68">
+      <path d="M5 12Q5 0 17 6l39 22q10 6 0 13L17 62Q5 68 5 55Z" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 64 64">
+      <path d="m15 15 34 34m0-34L15 49" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <main id="app">
+    <section id="library" aria-label="Oliver’s Games">
+      <div class="brand"><img src="./art/star.webp" alt="">Oliver’s Games</div>
+      <article class="cover" aria-label="Number Pop!">
+        <h1><img src="./art/number-pop.webp" alt="Number Pop!"></h1>
+        <button class="fly sample" data-number="3" aria-label="Three">
+          <img alt="" src="./art/fly.webp">
+          <span class="numeral">3</span>
+        </button>
+        <button class="violet sample" data-number="12" aria-label="Twelve">
+          <img alt="" src="./art/purple.webp">
+          <span class="numeral">12</span>
+        </button>
+        <button class="gold sample" data-number="7" aria-label="Seven">
+          <img alt="" src="./art/gold.webp">
+          <span class="numeral">7</span>
+        </button>
+        <div class="sprinkles" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+        </div>
+        <button class="action" id="play"><svg aria-hidden="true"><use href="#triangle"/></svg>Play</button>
+      </article>
+    </section>
+    <section id="game" aria-label="Number Pop!" hidden></section>
+    <div id="controls">
+      <button class="round white" id="sound" aria-label="Mute sound"><svg><use href="#volume"/></svg></button>
+      <button class="round white" id="settings" aria-label="Parent settings"><svg><use href="#gear"/></svg></button>
+    </div>
+    <canvas id="effects" aria-hidden="true"></canvas>
+    <section id="pause" hidden>
+      <button id="exit-pause" class="round white" aria-label="Home"><svg><use href="#house"/></svg></button>
+      <div class="pause-content">
+        <img src="./art/pilot.webp" alt="">
+        <div id="rotate">
+          <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="10" y="40" width="80" height="50" rx="8"/>
+            <path d="M15 26Q30 1 68 20l9 5m-6-15 6 15-17 1M42 81h16"/>
+          </svg>
+          <p>Turn your iPad sideways</p>
+        </div>
+        <button class="action" id="resume"><svg aria-hidden="true"><use href="#triangle"/></svg>Play</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="parents" aria-labelledby="settings-title">
+    <form method="dialog" id="preferences">
+      <header>
+        <h2 id="settings-title" tabindex="-1" autofocus>Parent settings</h2>
+        <button class="round white" aria-label="Close" type="button"><svg><use href="#close"/></svg></button>
+      </header>
+      <div class="parent-nav" role="group" aria-label="Parent views">
+        <button type="button" aria-controls="practice" aria-pressed="true">Practice</button>
+        <button type="button" aria-controls="progress" aria-pressed="false">Progress</button>
+      </div>
+      <section id="practice" class="parent-view" aria-label="Practice settings">
+        <fieldset>
+          <legend>Numbers</legend>
+          <div id="modes" class="segment"></div>
+          <div id="guided" hidden>
+            <div class="step-picker">
+              <label>Level<select id="level"></select></label>
+              <label>Step<select id="step"></select></label>
+            </div>
+            <div id="focus-stars"></div>
+            <p id="path-help"></p>
+          </div>
+          <div id="fixed" hidden>
+            <div id="ranges" class="segment"></div>
+            <p id="range-help"></p>
+          </div>
+          <div id="custom" hidden>
+            <div class="selection">
+              <p id="selection-count" role="status"></p>
+              <button type="button" id="clear">Clear</button>
+            </div>
+            <div class="number-grid"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Balloons per turn</legend>
+          <div id="choices" class="segment"></div>
+          <p id="choices-help"></p>
+        </fieldset>
+        <fieldset>
+          <legend>Float time</legend>
+          <div id="pace" class="segment"></div>
+          <p>Missed balloons come back with the same number.</p>
+        </fieldset>
+      </section>
+      <section id="progress" class="parent-view" aria-label="Oliver’s progress" hidden></section>
+      <footer>
+        <p id="storage">Progress stays on this device.</p>
+        <button id="mix-ups" type="button" hidden>Practice mix-ups</button>
+        <button class="action" type="submit" value="save">Save</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>
